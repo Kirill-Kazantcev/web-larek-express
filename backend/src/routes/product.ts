@@ -8,7 +8,7 @@ import { validateProductBody, validateProductId, validateProductUpdateBody } fro
 const router = Router();
 
 router.get('/', getProducts);
-router.post('/', validateProductBody, createProduct);
+router.post('/', auth, validateProductBody, createProduct);
 router.patch('/:productId', auth, validateProductId, validateProductUpdateBody, updateProduct);
 router.delete('/:productId', auth, validateProductId, deleteProduct);
 
